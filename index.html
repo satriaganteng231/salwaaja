@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pelajar | Alisha Fitri</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #e8eef4 0%, #dce5f0 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Card Utama */
+    .profile-card {
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Layout Flex */
+    .profile-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* Bagian Kiri - Foto */
+    .photo-area {
+      flex: 1;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      min-width: 250px;
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ffd966;
+      box-shadow: 0 15px 25px -8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .avatar:hover {
+      transform: scale(1.02);
+      border-color: #ffb347;
+    }
+
+    .sambutan {
+      text-align: center;
+      margin-top: 1rem;
+      color: #ffecb3;
+      font-size: 0.8rem;
+      font-style: italic;
+      background: rgba(255,255,240,0.15);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+    }
+
+    /* Bagian Kanan - Informasi */
+    .info-area {
+      flex: 2;
+      padding: 2rem 2rem;
+      background: white;
+    }
+
+    .nama {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1a2c3e;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge-pelajar {
+      display: inline-block;
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* Pengenalan */
+    .pengenalan {
+      background: #f0f6ff;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      margin: 0.8rem 0;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .pengenalan p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #2c3e50;
+    }
+
+    /* Grid Info Dasar */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.8rem;
+      margin: 1.2rem 0;
+    }
+
+    .info-item {
+      background: #f8fafc;
+      border-radius: 1rem;
+      padding: 0.6rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .info-item i {
+      width: 28px;
+      font-size: 1.1rem;
+      color: #f59e0b;
+    }
+
+    .info-item span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.7rem 0;
+      color: #1e3c72;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.3rem;
+    }
+
+    .section-title i {
+      color: #f59e0b;
+      font-size: 1.1rem;
+    }
+
+    /* Hobi Tags */
+    .hobi-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .hobi-tag {
+      background: #fef9e6;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #a16200;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Skill Bars */
+    .skill-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .skill-item {
+      width: 100%;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #2c3e50;
+    }
+
+    .progress-bar {
+      background: #e2e8f0;
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      height: 100%;
+      border-radius: 20px;
+      width: 0%;
+    }
+
+    /* Tombol Sosial & Kontak */
+    .social-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem 0 0.5rem;
+      gap: 1rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-icon {
+      background: #f1f5f9;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #2d3e5f;
+      font-size: 1.2rem;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: #f59e0b;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .btn-kontak {
+      background: #1e3c72;
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-kontak:hover {
+      background: #f59e0b;
+      color: #1e2f41;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      color: #5c6f87;
+      padding-bottom: 0.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .profile-wrapper {
+        flex-direction: column;
+      }
+      .photo-area {
+        padding: 1.5rem;
+      }
+      .info-area {
+        padding: 1.5rem;
+      }
+      .nama {
+        font-size: 1.8rem;
+      }
+      .social-area {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="profile-card">
+    <div class="profile-wrapper">
+      <!-- Bagian Foto -->
+      <div class="photo-area">
+        <img class="avatar" 
+             src="p.jpg"
+             alt="foto">
+        <div class="sambutan">
+          <i class="fas fa-smile-wink"></i> "Halo, semangat belajar!"
+        </div>
+      </div>
+
+      <!-- Bagian Informasi -->
+      <div class="info-area">
+        <h1 class="nama">Salwa Aulia Anjani</h1>
+        <div class="badge-pelajar">
+          <i class="fas fa-graduation-cap"></i> Siswi Kelas X TJKT 1 | SMK KOMPUTAMA MAJENANG
+        </div>
+
+        <!-- PENGENALAN -->
+        <div class="pengenalan">
+          <p><i class="fas fa-quote-left" style="margin-right: 6px; color: #f59e0b;"></i> 
+            
+"Halo! Saya seorang siswa TKJ yang baru merintis perjalanan di dunia teknologi dan jaringan. Meskipun masih baru, saya punya semangat besar untuk belajar coding, merakit PC, hingga memahami sistem server.
+
+ Di luar dunia komputer, saya juga punya bakat menggambar—entah itu sketsa karakter atau ilustrasi digital. Saya percaya, perpaduan logika TKJ dan kreativitas gambar bisa membantu saya menciptakan desain antarmuka yang fungsional sekaligus estetik."
+          </p>
+        </div>
+
+        <!-- TEMPAT TANGGAL LAHIR + info dasar -->
+        <div class="info-grid">
+          <div class="info-item"><i class="fas fa-calendar-alt"></i> <span>Tanggal Lahir: 6 Mei 2010</span></div>
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i> <span>Tempat Lahir: Cilacap, Jawa Tengah</span></div>
+          <div class="info-item"><i class="fas fa-home"></i> <span>Domisili: Kota Cilacap</span></div>
+          <div class="info-item"><i class="fas fa-envelope"></i> <span>salwa.aulia@students.smk.sch.id</span></div>
+        </div>
+
+        <!-- HOBI Section -->
+        <div class="section-title">
+          <i class="fas fa-heart"></i> Hobi & Kegiatan Favorit
+        </div>
+        <div class="hobi-list">
+          <span class="hobi-tag"><i class="fas fa-code"></i> melukis digital</span>
+          <span class="hobi-tag"><i class="fas fa-book"></i> menggambar tradisional</span>
+          <span class="hobi-tag"><i class="fas fa-paintbrush"></i> membaca komik</span>
+          <span class="hobi-tag"><i class="fas fa-table-tennis"></i> menonton film</span>
+          <span class="hobi-tag"><i class="fas fa-microphone-alt"></i> listen to music</span>
+        </div>
+
+        <!-- SKILL Section (progress bar) -->
+        <div class="section-title">
+          <i class="fas fa-chart-simple"></i> Skill & Kemampuan
+        </div>
+        <div class="skill-container">
+          <div class="skill-item">
+            <div class="skill-header"><span>Public Speaking</span><span>50%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Desain Grafis (canva, ibispaint)</span><span>70%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Menggambar tradisional</span><span>85%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>speak english</span><span>30%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 30%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Java Script (dasar)</span><span>30%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 30%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Sosial Media & Tombol -->
+        <div class="social-area">
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+          </div>
+          <button class="btn-kontak" id="contactBtn">
+            <i class="fas fa-paper-plane"></i> Hubungi Saya
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <i class="far fa-copyright"></i> 2025 salwa aulia anjani — Pelajar Berprestasi | Tetap Semangat & Berkarya
+  </footer>
+</div>
+
+<script>
+  const btn = document.getElementById('contactBtn');
+  if(btn) {
+    btn.addEventListener('click', () => {
+      alert("📬 Terima kasih! Kamu bisa menghubungi Alisha via email: salwa.aulia@students.smk.sch.id atau DM Instagram @salwa_study.");
+    });
+  }
+</script>
+</body>
+</html>
